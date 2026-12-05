@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: al-shilla-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: SHILLA_SECRET
+        generateValue: true
